@@ -1,0 +1,426 @@
+ Multipage Website Final Assignment
+
+> A complete, production-ready multipage website you can use for the assignment: planning, code, organization, and deployment instructions.
+
+---
+
+## Part 1 — Planning & Structure
+
+**Purpose:** Personal portfolio & small business showcase (works as portfolio / product showcase / blog starter).
+
+**Pages (3–5):**
+
+1. **Home** — hero, features, latest work, CTA
+2. **About** — mission, timeline, skills
+3. **Services** — offerings, pricing cards, FAQs
+4. **Contact** — contact form, map placeholder, social links
+
+**Layout (consistent across pages):**
+
+* Header with logo + nav (hamburger on mobile)
+* Main content area
+* Footer with copyright + quick links
+
+**Navigation flow:**
+
+* Header nav links to Home / About / Services / Contact
+* CTAs on Home link to Services / Contact
+* Footer repeats the main nav and includes social links
+
+**Accessibility & Responsiveness goals:**
+
+* Semantic HTML5 elements
+* Keyboard-accessible nav
+* Mobile-first responsive CSS with breakpoints
+* Form labels and validation messages
+
+---
+
+## Part 2 — Project Files & Code
+
+**Folder structure**
+
+```
+/ (repo root)
+  /css
+    style.css
+  /js
+    main.js
+  /images
+    (place your images here)
+  index.html
+  about.html
+  services.html
+  contact.html
+  README.md
+```
+
+> Below are ready-to-use files. Copy each into your project with the exact file name.
+
+### `index.html`
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acme Studio — Home</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Acme<span>Studio</span></a>
+      <button id="nav-toggle" aria-controls="main-nav" aria-expanded="false">☰</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <h1>We build beautiful, usable web experiences</h1>
+      <p>Frontend development, design systems, and small product launches.</p>
+      <p><a class="btn" href="services.html">See Services</a> <a class="btn btn--ghost" href="contact.html">Get in touch</a></p>
+    </section>
+
+    <section class="features container" id="features">
+      <article class="card" data-animate>
+        <h3>Responsive Design</h3>
+        <p>Mobile-first layouts that adapt to any screen size.</p>
+      </article>
+      <article class="card" data-animate>
+        <h3>Fast Performance</h3>
+        <p>Optimized assets and accessible markup.</p>
+      </article>
+      <article class="card" data-animate>
+        <h3>Interactive UI</h3>
+        <p>Micro-interactions and smooth states powered by JavaScript.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Acme Studio — Built with care</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
+```
+
+### `about.html`
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About — Acme Studio</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Acme<span>Studio</span></a>
+      <button id="nav-toggle" aria-controls="main-nav" aria-expanded="false">☰</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lead" data-animate>
+      <h1>About Acme Studio</h1>
+      <p>We are a small team focused on design, development, and product thinking. We ship fast, iterate with users, and keep the codebase clean.</p>
+    </section>
+
+    <section class="timeline" data-animate>
+      <h2>Our Story</h2>
+      <ul>
+        <li><strong>2022:</strong> Founded</li>
+        <li><strong>2023:</strong> First product launch</li>
+        <li><strong>2024:</strong> Grew to remote team of 6</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year2"></span> Acme Studio</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
+```
+
+### `services.html`
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Services — Acme Studio</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Acme<span>Studio</span></a>
+      <button id="nav-toggle" aria-controls="main-nav" aria-expanded="false">☰</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html" aria-current="page">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Services</h1>
+    <div class="grid">
+      <div class="card" data-animate>
+        <h3>Design System</h3>
+        <p>Reusable components and a consistent visual language.</p>
+      </div>
+      <div class="card" data-animate>
+        <h3>Web Development</h3>
+        <p>Modern frontend stacks and a focus on performance.</p>
+      </div>
+      <div class="card" data-animate>
+        <h3>Consulting</h3>
+        <p>Product strategy, user research, and roadmaps.</p>
+      </div>
+    </div>
+
+    <section class="faq" data-animate>
+      <h2>FAQ</h2>
+      <details>
+        <summary>How long does a project take?</summary>
+        <p>Small projects: 2-4 weeks. Medium: 4-12 weeks.</p>
+      </details>
+      <details>
+        <summary>Do you offer support?</summary>
+        <p>Yes — maintenance packages are available.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year3"></span> Acme Studio</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
+```
+
+### `contact.html`
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Acme Studio</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Acme<span>Studio</span></a>
+      <button id="nav-toggle" aria-controls="main-nav" aria-expanded="false">☰</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Contact Us</h1>
+    <form id="contact-form" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" required minlength="2">
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit" class="btn">Send Message</button>
+      <p class="form-status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year4"></span> Acme Studio</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
+```
+
+### `/css/style.css`
+
+```css
+:root{
+  --gap:1.25rem;
+  --brand:#0b72ff;
+  --muted:#666;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;padding:0;margin:0;line-height:1.5;color:#111}
+.container{max-width:1000px;margin:0 auto;padding:1rem}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;text-decoration:none;color:var(--brand)}
+.logo span{font-weight:400;color:var(--muted)}
+#nav-toggle{display:none;background:none;border:0;font-size:1.4rem}
+.main-nav ul{list-style:none;padding:0;margin:0;display:flex;gap:1rem}
+.main-nav a{text-decoration:none;color:inherit}
+.site-header{border-bottom:1px solid #eee}
+.hero{padding:4rem 0;text-align:center}
+.btn{display:inline-block;padding:.6rem 1rem;border-radius:8px;background:var(--brand);color:#fff;text-decoration:none}
+.btn--ghost{background:transparent;border:1px solid var(--brand);color:var(--brand)}
+.features{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.card{flex:1 1 200px;padding:1rem;border-radius:8px;background:#fafafa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.site-footer{border-top:1px solid #eee;padding:1rem 0;margin-top:2rem}
+/* Responsive */
+@media (max-width:700px){
+  #nav-toggle{display:block}
+  .main-nav{display:none}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.5rem}
+}
+/* animation helper */
+[data-animate]{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+[data-animate].in-view{opacity:1;transform:none}
+/* forms */
+input,textarea{width:100%;padding:.6rem;border:1px solid #ddd;border-radius:6px;margin-bottom:.75rem}
+label{display:block;margin-bottom:.25rem;font-weight:600}
+.form-status{margin-top:.5rem;color:var(--muted)}
+```
+
+### `/js/main.js`
+
+```javascript
+// Small main.js for nav toggle, year insert, simple form validation, and scroll animation
+document.addEventListener('DOMContentLoaded',()=>{
+  // nav toggle
+  const navToggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('main-nav');
+  navToggle?.addEventListener('click',()=>{
+    const open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  // set year in footers
+  const yearEls = document.querySelectorAll('[id^="year"]');
+  yearEls.forEach(el=>el.textContent = new Date().getFullYear());
+
+  // form handling
+  const form = document.getElementById('contact-form');
+  form?.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+    const status = form.querySelector('.form-status');
+
+    if(name.length < 2){ status.textContent = 'Please enter your name.'; return }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ status.textContent = 'Please provide a valid email.'; return }
+    if(message.length < 10){ status.textContent = 'Message must be at least 10 characters.'; return }
+
+    // Simulate sending — replace with fetch() to serverless function or form service
+    status.textContent = 'Sending…';
+    setTimeout(()=>{ status.textContent = 'Thanks! Your message was sent.'; form.reset() },800);
+  });
+
+  // simple scroll-in animation
+  const animated = document.querySelectorAll('[data-animate]');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('in-view') })
+  },{threshold:0.15});
+  animated.forEach(el=>io.observe(el));
+});
+```
+
+---
+
+## Part 3 — Code Organization & Best Practices
+
+* Keep CSS/JS small and modular. For larger projects split into multiple files (components.css, utils.js)
+* Add comments to complex logic and use meaningful class names
+* Use relative paths; in production, consider bundling and minifying assets
+* Validate your HTML & CSS (W3C validator)
+* Test keyboard navigation and use `aria-` attributes where necessary
+
+---
+
+## Part 4 — Hosting & Deployment (GitHub Pages / Netlify / Vercel)
+
+### Quick prep
+
+1. Create a Git repo and add all files.
+2. Commit and push to GitHub.
+
+### GitHub Pages
+
+* If repository is `username.github.io`, push to `main` and Pages will serve at [https://username.github.io/](https://username.github.io/)
+* For a project site: go to repository Settings → Pages → select branch (e.g., `main` / `/root`) → Save. Link appears.
+
+### Netlify (recommended for static + forms)
+
+1. Create Netlify account, click "New site from Git" → connect GitHub → choose repository.
+2. Build command: none (static). Publish directory: `/` or `.`.
+3. Deploy. Use Netlify Forms or serverless function for contact handling.
+
+### Vercel
+
+1. Sign in to Vercel → New Project → import GitHub repo.
+2. Framework: Other (static). Root: `/`.
+3. Deploy — Vercel provides a live URL and automatic deployments on push.
+
+
